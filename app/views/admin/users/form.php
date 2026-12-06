@@ -23,7 +23,7 @@ $currentName = $isEdit ? trim(($user['first_name'] ?? '') . ' ' . ($user['last_n
                 </div>
                 <div class="sm:col-span-2">
                     <label for="email" class="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.1em] text-muted">Email</label>
-                    <input id="email" type="email" name="email" required value="<?= htmlspecialchars((string)($user['email'] ?? '')) ?>" placeholder="name@thedailymonitor.com.ng" class="w-full border border-divider px-2.5 py-2 text-[13px] focus:border-navy focus:outline-none">
+                    <input id="email" type="email" name="email" required value="<?= htmlspecialchars((string)($user['email'] ?? '')) ?>" placeholder="name@broadsheet.example" class="w-full border border-divider px-2.5 py-2 text-[13px] focus:border-navy focus:outline-none">
                 </div>
                 <div class="sm:col-span-2">
                     <label for="bio" class="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.1em] text-muted">Bio</label>

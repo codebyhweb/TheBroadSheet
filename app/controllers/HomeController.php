@@ -9,7 +9,7 @@ use PDO;
 
 class HomeController extends Controller
 {
-    private const SITE_URL = 'https://thedailymonitor.com.ng';
+    private const SITE_URL = 'https://broadsheet.example';
     private const PER_PAGE = 12;
 
     private function articleSelect(): string
@@ -870,7 +870,7 @@ class HomeController extends Controller
                 substr($_SERVER['REMOTE_ADDR'] ?? '', 0, 45),
             ]);
         } catch (\Throwable $e) {
-            return $this->contactPageWithFlash('We could not send your message right now. Please email contact@thedailymonitor.com.ng directly.', 'error');
+            return $this->contactPageWithFlash('We could not send your message right now. Please email contact@broadsheet.example directly.', 'error');
         }
 
         header('Location: /contact?sent=1', true, 303);

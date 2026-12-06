@@ -9,7 +9,7 @@
     <div class="max-w-3xl text-[1.05rem] leading-relaxed text-ink">
         <h2 class="mb-4 font-serif text-2xl font-bold text-navy">Our Mission</h2>
         <p class="mb-6">
-            <strong>The Daily Monitor</strong> (<a href="https://thedailymonitor.com.ng" class="font-semibold text-link hover:text-navy">thedailymonitor.com.ng</a>) is a digital-first Nigerian news and media platform committed to producing fast, trustworthy, and accessible journalism covering local developments, national affairs, continental African integration, and global events.
+            <strong>The Daily Monitor</strong> (<a href="https://broadsheet.example" class="font-semibold text-link hover:text-navy">broadsheet.example</a>) is a digital-first Nigerian news and media platform committed to producing fast, trustworthy, and accessible journalism covering local developments, national affairs, continental African integration, and global events.
         </p>
 
         <h2 class="mb-4 font-serif text-2xl font-bold text-navy">Editorial Independence</h2>
@@ -29,7 +29,7 @@
             <strong class="text-navy">Newsroom Headquarters:</strong><br>
             The Daily Monitor Media Newsroom<br>
             Lagos, Federal Republic of Nigeria<br>
-            Editorial Office: <a href="mailto:contact@thedailymonitor.com.ng" class="font-semibold text-gold-deep hover:text-navy">contact@thedailymonitor.com.ng</a>
+            Editorial Office: <a href="mailto:contact@broadsheet.example" class="font-semibold text-gold-deep hover:text-navy">contact@broadsheet.example</a>
         </div>
     </div>
 

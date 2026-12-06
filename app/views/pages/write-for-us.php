@@ -29,7 +29,7 @@
 
         <div class="border-l-4 border-gold bg-paper p-5">
             <strong class="text-navy">Pitch desk:</strong>
-            <a href="mailto:contact@thedailymonitor.com.ng" class="font-semibold text-gold-deep hover:text-navy">contact@thedailymonitor.com.ng</a>
+            <a href="mailto:contact@broadsheet.example" class="font-semibold text-gold-deep hover:text-navy">contact@broadsheet.example</a>
         </div>
 
         <a href="/contact" class="mt-8 inline-block bg-navy px-6 py-3 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-gold-deep">Submit Through The Contact Desk</a>

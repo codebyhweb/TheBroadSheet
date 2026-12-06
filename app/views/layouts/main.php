@@ -74,7 +74,7 @@ $navActive = static function (array $item) use ($isActive): bool {
     return false;
 };
 
-$siteUrl = 'https://thedailymonitor.com.ng';
+$siteUrl = 'https://broadsheet.example';
 $page = array_merge([
     'title' => 'The Daily Monitor — The World, Clearly Reported.',
     'description' => 'Breaking news, politics, business, technology and analysis from Nigeria, Africa and the world.',
@@ -125,7 +125,7 @@ $organization = [
     ],
     'image' => ['@id' => $siteUrl . '/#logo'],
     'description' => 'Independent digital-first Nigerian news and media platform reporting on Nigeria, Africa and the world.',
-    'email' => 'contact@thedailymonitor.com.ng',
+    'email' => 'contact@broadsheet.example',
     'foundingDate' => '2026',
     'publishingPrinciples' => $siteUrl . '/editorial-policy',
     'masthead' => $siteUrl . '/about',
@@ -141,7 +141,7 @@ $organization = [
     'contactPoint' => [
         '@type' => 'ContactPoint',
         'contactType' => 'newsroom',
-        'email' => 'contact@thedailymonitor.com.ng',
+        'email' => 'contact@broadsheet.example',
         'availableLanguage' => ['en'],
     ],
 ];
@@ -452,7 +452,7 @@ if (!empty($page['article'])) {
                     </p>
                     <p class="mt-4 text-xs leading-relaxed text-slate">
                         Newsroom &amp; Editorial HQ: Lagos, Nigeria.<br>
-                        Editorial Inquiries: <a href="mailto:contact@thedailymonitor.com.ng" class="font-semibold text-gold hover:text-white">contact@thedailymonitor.com.ng</a>
+                        Editorial Inquiries: <a href="mailto:contact@broadsheet.example" class="font-semibold text-gold hover:text-white">contact@broadsheet.example</a>
                     </p>
                 </div>
 

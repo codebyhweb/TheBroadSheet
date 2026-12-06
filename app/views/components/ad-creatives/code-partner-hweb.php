@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../ads.php';
-$adUrl = ad_setting('ad_hweb_url', 'https://hwebtechnologies.com/');
+$adUrl = ad_setting('ad_hweb_url', 'https://example.com/');
 $adPhone = ad_setting('ad_hweb_phone', '+2348139097039');
 $adCode = ad_setting('ad_code_billboard', '');
 ?>

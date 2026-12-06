@@ -74,7 +74,7 @@ $svgs['hweb-billboard-970x250.svg'] = <<<SVG
   <text x="46" y="212" $sans font-size="12" fill="#8FA0BC">Nigerian digital agency · 6+ years · 50+ projects · RC 8805827</text>
   <rect x="700" y="150" width="224" height="48" fill="$gold"/>
   <text x="812" y="180" $sans font-size="12" font-weight="700" letter-spacing="1.6" fill="$navy" text-anchor="middle">START A PROJECT</text>
-  <text x="812" y="222" $sans font-size="12" font-weight="600" fill="$mist" text-anchor="middle">hwebtechnologies.com</text>
+  <text x="812" y="222" $sans font-size="12" font-weight="600" fill="$mist" text-anchor="middle">example.com</text>
 </svg>
 SVG;
 
@@ -113,7 +113,7 @@ $svgs['advertise-300x600.svg'] = <<<SVG
   <text x="28" y="478" $sans font-size="13" fill="#FFFFFF">·  Newsletter placements</text>
   <rect x="28" y="512" width="244" height="42" fill="$gold"/>
   <text x="150" y="539" $sans font-size="12" font-weight="700" letter-spacing="1.6" fill="$navy" text-anchor="middle">GET THE MEDIA KIT</text>
-  <text x="150" y="580" $sans font-size="10" fill="#8FA0BC" text-anchor="middle">thedailymonitor.com.ng/advertise</text>
+  <text x="150" y="580" $sans font-size="10" fill="#8FA0BC" text-anchor="middle">broadsheet.example/advertise</text>
 </svg>
 SVG;
 

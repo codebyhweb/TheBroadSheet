@@ -22,7 +22,7 @@
         <div>
             <label for="login-email" class="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.1em] text-navy">Email</label>
             <input id="login-email" type="email" name="email" required autocomplete="username" autofocus
-                   placeholder="name@thedailymonitor.com.ng"
+                   placeholder="name@broadsheet.example"
                    value="<?= htmlspecialchars((string)($_POST['email'] ?? '')) ?>"
                    class="w-full border border-divider bg-white px-3 py-2.5 text-sm text-ink focus:border-navy focus:outline-none">
         </div>

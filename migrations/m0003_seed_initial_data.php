@@ -99,14 +99,14 @@ class m0003_seed_initial_data
         }
 
         // 2. Seed Initial Super Admin User if not exists
-        $userCheck = $db->pdo->query("SELECT id FROM users WHERE email = 'admin@thedailymonitor.com.ng'")->fetch();
+        $userCheck = $db->pdo->query("SELECT id FROM users WHERE email = 'admin@broadsheet.example'")->fetch();
         if (!$userCheck) {
             $hashedPassword = password_hash('Password@2026!', PASSWORD_BCRYPT);
             $userUuid = $this->uuid();
             $userInsert = $db->pdo->prepare("INSERT INTO users (uuid, email, username, password, first_name, last_name, status) VALUES (?, ?, ?, ?, ?, ?, ?)");
             $userInsert->execute([
                 $userUuid,
-                'admin@thedailymonitor.com.ng',
+                'admin@broadsheet.example',
                 'dailyadmin',
                 $hashedPassword,
                 'Editor-in-Chief',
@@ -177,11 +177,11 @@ class m0003_seed_initial_data
         $settings = [
             ['group' => 'general', 'key' => 'site_name', 'value' => 'The Daily Monitor'],
             ['group' => 'general', 'key' => 'site_tagline', 'value' => 'The World, Clearly Reported.'],
-            ['group' => 'general', 'key' => 'site_url', 'value' => 'https://thedailymonitor.com.ng'],
+            ['group' => 'general', 'key' => 'site_url', 'value' => 'https://broadsheet.example'],
             ['group' => 'general', 'key' => 'site_description', 'value' => 'A digital-first Nigerian news and media platform for local, national, African and international journalism.'],
-            ['group' => 'contact', 'key' => 'contact_email', 'value' => 'contact@thedailymonitor.com.ng'],
-            ['group' => 'contact', 'key' => 'news_tips_email', 'value' => 'tips@thedailymonitor.com.ng'],
-            ['group' => 'contact', 'key' => 'ads_email', 'value' => 'advertise@thedailymonitor.com.ng'],
+            ['group' => 'contact', 'key' => 'contact_email', 'value' => 'contact@broadsheet.example'],
+            ['group' => 'contact', 'key' => 'news_tips_email', 'value' => 'tips@broadsheet.example'],
+            ['group' => 'contact', 'key' => 'ads_email', 'value' => 'advertise@broadsheet.example'],
             ['group' => 'branding', 'key' => 'brand_primary_color', 'value' => '#101D36'],
             ['group' => 'branding', 'key' => 'brand_gold_color', 'value' => '#D7B56D'],
             ['group' => 'branding', 'key' => 'brand_breaking_color', 'value' => '#C62828'],
@@ -194,7 +194,7 @@ class m0003_seed_initial_data
             ['group' => 'advertising', 'key' => 'ad_slot_mpu', 'value' => '1'],
             ['group' => 'advertising', 'key' => 'ad_slot_in-article', 'value' => '1'],
             ['group' => 'advertising', 'key' => 'ad_slot_half-page', 'value' => '1'],
-            ['group' => 'advertising', 'key' => 'ad_hweb_url', 'value' => 'https://hwebtechnologies.com/'],
+            ['group' => 'advertising', 'key' => 'ad_hweb_url', 'value' => 'https://example.com/'],
             ['group' => 'advertising', 'key' => 'ad_hweb_phone', 'value' => '+2348139097039'],
             ['group' => 'advertising', 'key' => 'ad_type_leaderboard', 'value' => 'image'],
             ['group' => 'advertising', 'key' => 'ad_type_billboard', 'value' => 'image'],
@@ -217,7 +217,7 @@ class m0003_seed_initial_data
         $db->pdo->exec("DELETE FROM homepage_slots");
         $db->pdo->exec("DELETE FROM categories");
         $db->pdo->exec("DELETE FROM user_roles");
-        $db->pdo->exec("DELETE FROM users WHERE email = 'admin@thedailymonitor.com.ng'");
+        $db->pdo->exec("DELETE FROM users WHERE email = 'admin@broadsheet.example'");
         $db->pdo->exec("DELETE FROM roles");
     }
 }

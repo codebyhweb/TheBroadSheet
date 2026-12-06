@@ -128,7 +128,7 @@ class AnalyticsService
 
         $host = strtolower((string)parse_url($referrer, PHP_URL_HOST));
         $host = preg_replace('/^www\./', '', $host) ?? $host;
-        $ownHost = strtolower((string)parse_url((string)($_SERVER['HTTP_HOST'] ?? 'thedailymonitor.com.ng'), PHP_URL_HOST));
+        $ownHost = strtolower((string)parse_url((string)($_SERVER['HTTP_HOST'] ?? 'broadsheet.example'), PHP_URL_HOST));
         $ownHost = preg_replace('/^www\./', '', $ownHost) ?? $ownHost;
 
         if ($host === $ownHost || $host === '') {

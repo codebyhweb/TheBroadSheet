@@ -230,7 +230,7 @@ def generate_opengraph_card():
     draw.line([(center_x - 70, center_y + 70), (center_x - 70, center_y - 60), (center_x, center_y + 10), (center_x + 70, center_y - 60), (center_x + 70, center_y + 70)], fill=GOLD, width=18, joint='curve')
     
     # Bottom URL
-    draw.text((80, 530), "thedailymonitor.com.ng", fill=WHITE, font=font_meta)
+    draw.text((80, 530), "broadsheet.example", fill=WHITE, font=font_meta)
     
     # Save JPG
     jpg_path = os.path.join(BRAND_DIR, 'daily_monitor_og.jpg')
@@ -253,7 +253,7 @@ def generate_opengraph_card():
   <text x="80" y="395" font-family="'Inter', sans-serif" font-size="22" fill="#B9C4D4">verified, and independent reporting.</text>
   <circle cx="960" cy="315" r="140" fill="#101D36" stroke="#D7B56D" stroke-width="6"/>
   <path d="M890 385 L890 255 L960 325 L1030 255 L1030 385" fill="none" stroke="#D7B56D" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="80" y="550" font-family="'Inter', sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">thedailymonitor.com.ng</text>
+  <text x="80" y="550" font-family="'Inter', sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">broadsheet.example</text>
 </svg>'''
     with open(os.path.join(BRAND_DIR, 'daily_monitor_og.svg'), 'w', encoding='utf-8') as f:
         f.write(svg_content)

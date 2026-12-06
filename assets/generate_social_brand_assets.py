@@ -153,7 +153,7 @@ def generate_twitter_header():
     draw.text((655, 93), "DIGITAL NEWSPAPER", fill=NAVY_DEEP, font=f_sans_bold)
     
     # Bottom Verified Domain & Slogan
-    draw.text((645, 410), "thedailymonitor.com.ng", fill=WHITE, font=f_sans_bold)
+    draw.text((645, 410), "broadsheet.example", fill=WHITE, font=f_sans_bold)
     draw.text((960, 410), "Independent Journalism • Verified Reporting", fill=MUTED_BLUE, font=f_sans)
     
     img.save(os.path.join(SOCIAL_DIR, 'twitter_header_banner.png'), 'PNG', optimize=True)
@@ -200,7 +200,7 @@ def generate_facebook_cover():
     draw.text(((width - tw_st) // 2, 715), statement, fill=MUTED_BLUE, font=f_sans)
     
     # Official URL pill
-    draw.text((width // 2 - 120, 800), "thedailymonitor.com.ng", fill=WHITE, font=f_sans_bold)
+    draw.text((width // 2 - 120, 800), "broadsheet.example", fill=WHITE, font=f_sans_bold)
     
     img.save(os.path.join(SOCIAL_DIR, 'facebook_cover_banner.png'), 'PNG', optimize=True)
     img.save(os.path.join(SOCIAL_DIR, 'facebook_cover_banner.jpg'), 'JPEG', quality=95)
@@ -227,7 +227,7 @@ def generate_linkedin_banner():
     draw.line([(560, 185), (1350, 185)], fill=GOLD, width=3)
     draw.text((565, 205), "THE WORLD, CLEARLY REPORTED.   •   INDEPENDENT MEDIA", fill=GOLD, font=f_sans_bold)
     draw.text((565, 245), "National, continental and international journalism headquartered in Lagos, Nigeria.", fill=MUTED_BLUE, font=f_sans)
-    draw.text((565, 285), "Official Publication: thedailymonitor.com.ng", fill=WHITE, font=f_sans)
+    draw.text((565, 285), "Official Publication: broadsheet.example", fill=WHITE, font=f_sans)
     
     img.save(os.path.join(SOCIAL_DIR, 'linkedin_company_banner.png'), 'PNG', optimize=True)
     img.save(os.path.join(SOCIAL_DIR, 'linkedin_company_banner.jpg'), 'JPEG', quality=95)
@@ -303,7 +303,7 @@ def generate_social_post_template():
     # Bottom Bar
     draw.line([(60, 930), (1020, 930)], fill=GOLD, width=2)
     draw.text((80, 965), "THE WORLD, CLEARLY REPORTED.", fill=GOLD_LIGHT, font=f_sans_bold)
-    draw.text((720, 965), "thedailymonitor.com.ng", fill=WHITE, font=f_sans_bold)
+    draw.text((720, 965), "broadsheet.example", fill=WHITE, font=f_sans_bold)
     
     img.save(os.path.join(SOCIAL_DIR, 'social_post_square_1080x1080.png'), 'PNG', optimize=True)
     img.save(os.path.join(SOCIAL_DIR, 'social_post_square_1080x1080.jpg'), 'JPEG', quality=95)
@@ -342,7 +342,7 @@ def generate_breaking_news_card():
     
     # Footer of card
     draw.line([(80, 550), (1120, 550)], fill=GOLD, width=2)
-    draw.text((100, 575), "Full verified story at: thedailymonitor.com.ng", fill=WHITE, font=f_sans_bold)
+    draw.text((100, 575), "Full verified story at: broadsheet.example", fill=WHITE, font=f_sans_bold)
     draw.text((820, 575), "The World, Clearly Reported.", fill=GOLD, font=f_sans)
     
     img.save(os.path.join(SOCIAL_DIR, 'social_breaking_news_card_1200x675.png'), 'PNG', optimize=True)
@@ -405,7 +405,7 @@ def generate_story_template():
     
     # Bottom Footer Branding
     draw.line([(90, 1680), (990, 1680)], fill=GOLD, width=3)
-    draw.text((width // 2 - 170, 1720), "thedailymonitor.com.ng", fill=WHITE, font=f_sans_bold)
+    draw.text((width // 2 - 170, 1720), "broadsheet.example", fill=WHITE, font=f_sans_bold)
     draw.text((width // 2 - 180, 1770), "The World, Clearly Reported.", fill=GOLD, font=f_sans)
     
     img.save(os.path.join(SOCIAL_DIR, 'story_status_portrait_1080x1920.png'), 'PNG', optimize=True)

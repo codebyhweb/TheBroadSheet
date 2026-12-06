@@ -9,7 +9,7 @@ use core\Controller;
 
 class SeoController extends Controller
 {
-    private const SITE_URL = 'https://thedailymonitor.com.ng';
+    private const SITE_URL = 'https://broadsheet.example';
 
     private function publishedWhere(): string
     {
@@ -103,11 +103,11 @@ class SeoController extends Controller
         $lines[] = '- ' . self::SITE_URL . '/robots';
         $lines[] = '';
         $lines[] = '## Citation guidance';
-        $lines[] = 'Cite as: The Daily Monitor, "HEADLINE", thedailymonitor.com.ng. Short quotations with attribution and a link to the source article are permitted. Republishing full articles requires written permission from the editor.';
+        $lines[] = 'Cite as: The Daily Monitor, "HEADLINE", broadsheet.example. Short quotations with attribution and a link to the source article are permitted. Republishing full articles requires written permission from the editor.';
         $lines[] = '';
         $lines[] = '## Contact';
-        $lines[] = '- Newsroom: contact@thedailymonitor.com.ng';
-        $lines[] = '- Corrections: corrections@thedailymonitor.com.ng';
+        $lines[] = '- Newsroom: contact@broadsheet.example';
+        $lines[] = '- Corrections: corrections@broadsheet.example';
 
         header('Content-Type: text/plain; charset=utf-8');
         return implode("\n", $lines) . "\n";

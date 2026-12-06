@@ -429,7 +429,7 @@ input::placeholder{color:var(--muted)}
 </sc-for>
 </div>
 <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:20px;border-top:1px solid #2A3A5C;font:400 13px/1.4 'Source Sans 3',sans-serif;color:#A2ACBB">
-<span>© 2026 The Daily Monitor · thedailymonitor.com.ng</span>
+<span>© 2026 The Daily Monitor · broadsheet.example</span>
 <span>Privacy · Cookies · Terms · [Registered address placeholder]</span>
 </div>
 </div>
@@ -620,7 +620,7 @@ class Component extends DCLogic {
       related: all.filter(x => x.cat === all[s.storyId].cat && x.id !== s.storyId).concat(pick([2, 5, 14])).filter(x => x.id !== s.storyId).slice(0, 4),
       tags: [CATS[all[s.storyId].cat].name, 'Topic tag', 'Place tag', 'Person tag'],
       shares: [
-        { label: s.copied ? 'Copied ✓' : 'Copy link', go: () => { try { navigator.clipboard.writeText('https://thedailymonitor.com.ng/'); } catch (e) {} this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 1800); } },
+        { label: s.copied ? 'Copied ✓' : 'Copy link', go: () => { try { navigator.clipboard.writeText('https://broadsheet.example/'); } catch (e) {} this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 1800); } },
         { label: 'WhatsApp', go: () => {} }, { label: 'X', go: () => {} }, { label: 'Facebook', go: () => {} }, { label: 'LinkedIn', go: () => {} }
       ],
       liveEntries: [

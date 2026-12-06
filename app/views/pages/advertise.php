@@ -73,7 +73,7 @@
         <div class="bg-navy p-8 text-center text-white">
             <h3 class="mb-2 font-serif text-2xl font-bold text-gold">Request Our 2026 Media Kit</h3>
             <p class="mb-5 text-sm text-mist">Contact our commercial partnerships team directly to discuss campaigns, rates, and bespoke sponsorships.</p>
-            <a href="mailto:advertise@thedailymonitor.com.ng" class="inline-block bg-gold px-7 py-3 text-sm font-bold uppercase tracking-wider text-navy transition hover:bg-white">Email Partnerships Desk</a>
+            <a href="mailto:advertise@broadsheet.example" class="inline-block bg-gold px-7 py-3 text-sm font-bold uppercase tracking-wider text-navy transition hover:bg-white">Email Partnerships Desk</a>
         </div>
     </div>
 

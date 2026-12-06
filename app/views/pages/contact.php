@@ -67,22 +67,22 @@
 
                 <div class="mb-5">
                     <strong class="text-sm text-navy">Investigative News Tips:</strong>
-                    <p class="mt-1 text-sm text-muted"><a href="mailto:tips@thedailymonitor.com.ng" class="font-semibold text-gold-deep hover:text-navy">tips@thedailymonitor.com.ng</a></p>
+                    <p class="mt-1 text-sm text-muted"><a href="mailto:tips@broadsheet.example" class="font-semibold text-gold-deep hover:text-navy">tips@broadsheet.example</a></p>
                 </div>
 
                 <div class="mb-5">
                     <strong class="text-sm text-navy">Corrections &amp; Fact-Checking:</strong>
-                    <p class="mt-1 text-sm text-muted"><a href="mailto:corrections@thedailymonitor.com.ng" class="font-semibold text-gold-deep hover:text-navy">corrections@thedailymonitor.com.ng</a></p>
+                    <p class="mt-1 text-sm text-muted"><a href="mailto:corrections@broadsheet.example" class="font-semibold text-gold-deep hover:text-navy">corrections@broadsheet.example</a></p>
                 </div>
 
                 <div class="mb-5">
                     <strong class="text-sm text-navy">Commercial &amp; Advertising:</strong>
-                    <p class="mt-1 text-sm text-muted"><a href="mailto:advertise@thedailymonitor.com.ng" class="font-semibold text-gold-deep hover:text-navy">advertise@thedailymonitor.com.ng</a></p>
+                    <p class="mt-1 text-sm text-muted"><a href="mailto:advertise@broadsheet.example" class="font-semibold text-gold-deep hover:text-navy">advertise@broadsheet.example</a></p>
                 </div>
 
                 <div>
                     <strong class="text-sm text-navy">General Inquiries:</strong>
-                    <p class="mt-1 text-sm text-muted"><a href="mailto:contact@thedailymonitor.com.ng" class="font-semibold text-gold-deep hover:text-navy">contact@thedailymonitor.com.ng</a></p>
+                    <p class="mt-1 text-sm text-muted"><a href="mailto:contact@broadsheet.example" class="font-semibold text-gold-deep hover:text-navy">contact@broadsheet.example</a></p>
                 </div>
             </div>
 

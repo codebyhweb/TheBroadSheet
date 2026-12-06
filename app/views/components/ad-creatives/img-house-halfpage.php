@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../ads.php';
-$adOrigin = rtrim(ad_setting('site_url', 'https://thedailymonitor.com.ng'), '/');
+$adOrigin = rtrim(ad_setting('site_url', 'https://broadsheet.example'), '/');
 $adHref = $adOrigin . '/advertise';
 $adImg = '/assets/ads/advertise-300x600.svg';
 ?>

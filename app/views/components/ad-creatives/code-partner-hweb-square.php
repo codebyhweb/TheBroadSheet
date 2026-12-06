@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../ads.php';
-$adUrl = ad_setting('ad_hweb_url', 'https://hwebtechnologies.com/');
+$adUrl = ad_setting('ad_hweb_url', 'https://example.com/');
 $adCode = ad_setting('ad_code_in-article', '');
 ?>
 <?php if ($adCode !== ''): ?>

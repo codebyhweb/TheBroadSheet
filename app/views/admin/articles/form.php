@@ -235,7 +235,7 @@ $action = $isEdit ? '/managedm/articles/edit/' . htmlspecialchars($article['uuid
                 </div>
                 <div class="border border-divider bg-paper px-3 py-2.5">
                     <p id="seo-preview-title" class="truncate text-[13px] font-semibold text-link"><?= $val('title') ?: 'Article headline' ?></p>
-                    <p id="seo-preview-url" class="truncate text-[11px] text-success">thedailymonitor.com.ng/&hellip;</p>
+                    <p id="seo-preview-url" class="truncate text-[11px] text-success">broadsheet.example/&hellip;</p>
                     <p id="seo-preview-desc" class="mt-1 line-clamp-2 text-[11.5px] leading-snug text-muted"><?= htmlspecialchars((string)($article['seo_description'] ?? 'The standfirst, or the opening sentence of the story, appears here.')) ?></p>
                 </div>
 

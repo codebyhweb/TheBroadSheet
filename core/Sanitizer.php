@@ -200,7 +200,7 @@ class Sanitizer
         }
 
         $host = parse_url($href, PHP_URL_HOST);
-        $isExternal = $host !== null && !str_contains($host, 'thedailymonitor.com.ng');
+        $isExternal = $host !== null && !str_contains($host, 'broadsheet.example');
 
         if ($isExternal) {
             $el->setAttribute('rel', 'noopener noreferrer nofollow');

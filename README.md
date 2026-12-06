@@ -1,4 +1,4 @@
-# The Daily Monitors
+# The BroadSheet
 
 > Editorial publishing platform with a lightweight PHP core.
 
@@ -30,7 +30,7 @@ request path is visible.
 ## Project Structure
 
 ```
-TheDailyMonitors/
+TheBroadSheet/
 ├── `app/` — controllers and views
 ├── `core/` — framework core
 ├── `cli/` — command-line tools
@@ -40,7 +40,7 @@ TheDailyMonitors/
 ## Getting Started
 
 ```bash
-git clone https://github.com/codebyhweb/TheDailyMonitors
+git clone https://github.com/codebyhweb/TheBroadSheet
 ```
 
 ```
