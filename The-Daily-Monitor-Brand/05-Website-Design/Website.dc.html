@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Source+Sans+3:wght@400..700&display=swap">
+<style>
+:root{--bg:#FFFFFF;--paper:#F5F6F8;--card:#FFFFFF;--ink:#202631;--head:#101D36;--muted:#687180;--line:#E1E5EB;--link:#1B4F9C;--bar:#101D36;--gold:#A8822F;--ph1:#DCE1E8;--ph2:#BCC4CF;--phText:#3C4A6B;--sponsor:#FAF8F3;--input:#FFFFFF}
+html[data-tdm-theme="dark"]{--bg:#0A1324;--paper:#121F38;--card:#121F38;--ink:#E7EBF1;--head:#F1F4F8;--muted:#A2ACBB;--line:#263453;--link:#8DB4F0;--bar:#060D1C;--gold:#E0C27F;--ph1:#1F3052;--ph2:#142240;--phText:#A2ACBB;--sponsor:#1A1F2A;--input:#0A1324}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Source Sans 3',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:2px}
+a:hover{color:var(--head)}
+*:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+input::placeholder{color:var(--muted)}
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--bg);color:var(--ink);font-family:'Source Sans 3',sans-serif">
+
+<div style="background:var(--paper);border-bottom:1px solid var(--line);font:400 12px/1.4 'Source Sans 3',sans-serif;color:var(--muted);text-align:center;padding:6px 16px">Prototype — every headline, name, image and figure on this site is placeholder content, not real reporting.</div>
+
+<header style="background:var(--bg);border-bottom:1px solid var(--line)">
+<div style="max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;font:400 13px/1 'Source Sans 3',sans-serif;color:var(--muted);flex-wrap:wrap">
+<span>Friday, 23 October 2026 · Nigeria Edition</span>
+<div style="display:flex;align-items:center;gap:16px">
+<a href="#newsletter" onClick="{{ goNewsletter }}" style="color:var(--ink);text-decoration:none;font-weight:600">Newsletter</a>
+<button onClick="{{ toggleTheme }}" style="background:transparent;border:1px solid var(--line);color:var(--ink);font:600 12px/1 'Source Sans 3',sans-serif;padding:6px 10px;cursor:pointer;white-space:nowrap" style-hover="border-color:var(--head)">{{ themeLabel }}</button>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:14px 0 16px;border-top:1px solid var(--line)">
+<button onClick="{{ openMenu }}" aria-label="Open sections menu" style="justify-self:start;display:flex;align-items:center;gap:8px;background:transparent;border:0;color:var(--head);font:600 14px/1 'Source Sans 3',sans-serif;cursor:pointer;padding:8px 0;min-height:44px">
+<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><span>Sections</span></sc-if>
+</button>
+<a href="#home" onClick="{{ goHome }}" aria-label="The Daily Monitor home" style="text-decoration:none;display:flex"><dc-import name="Logo" variant="horizontal" tone="{{ logoTone }}" size="{{ logoSize }}" hint-size="360px,40px"></dc-import></a>
+<button onClick="{{ goSearch }}" aria-label="Search" style="justify-self:end;display:flex;align-items:center;gap:8px;background:transparent;border:0;color:var(--head);font:600 14px/1 'Source Sans 3',sans-serif;cursor:pointer;padding:8px 0;min-height:44px">
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><span>Search</span></sc-if><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+</button>
+</div>
+</div>
+<nav aria-label="Main" style="border-top:2px solid var(--head)">
+<div style="max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;justify-content:{{ navJustify }}">
+<sc-for list="{{ navItems }}" as="n" hint-placeholder-count="10">
+<a href="#{{ n.key }}" onClick="{{ n.go }}" style="flex:none;padding:13px 10px 11px;font:600 15px/1 'Source Sans 3',sans-serif;color:var(--ink);text-decoration:none;border-bottom:3px solid {{ n.bd }};white-space:nowrap" style-hover="color:var(--head);border-bottom-color:var(--line)">{{ n.label }}</a>
+</sc-for>
+</div>
+</nav>
+</header>
+
+<sc-if value="{{ showBreaking }}" hint-placeholder-val="{{ true }}">
+<div style="background:var(--bg);border-bottom:1px solid var(--line)">
+<div style="max-width:1240px;margin:0 auto;padding:10px clamp(16px,4vw,40px);display:flex;align-items:center;gap:12px">
+<span style="flex:none;background:#C62828;color:#FFFFFF;font:700 12px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;padding:6px 8px">BREAKING</span>
+<a href="#article" onClick="{{ breaking.open }}" style="flex:1;min-width:0;font:600 16px/1.3 'Source Serif 4',serif;color:var(--head);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" style-hover="text-decoration:underline">{{ breaking.title }}</a>
+<span style="flex:none;font:400 13px/1 'Source Sans 3',sans-serif;color:var(--muted)">{{ breaking.ago }}</span>
+<button onClick="{{ closeBreaking }}" aria-label="Dismiss breaking news" style="flex:none;background:transparent;border:0;color:var(--muted);cursor:pointer;font:400 20px/1 'Source Sans 3',sans-serif;width:36px;height:36px">×</button>
+</div>
+</div>
+</sc-if>
+
+<main>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="Homepage" style="max-width:1240px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 0;display:flex;flex-direction:column;gap:56px">
+
+<section style="display:flex;flex-wrap:wrap;gap:32px">
+<a href="#article" onClick="{{ lead.open }}" style="flex:2 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit">
+<div style="aspect-ratio:16/9;background:linear-gradient(160deg,var(--ph1),var(--ph2));display:flex;align-items:flex-end;padding:12px"><span style="font:600 11px/1 'Source Sans 3',sans-serif;letter-spacing:0.1em;text-transform:uppercase;color:var(--phText)">Lead photo placeholder · 16:9</span></div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><sc-if value="{{ lead.hasType }}" hint-placeholder-val="{{ true }}"><span style="font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;padding:4px 6px;background:{{ lead.tBg }};color:{{ lead.tFg }};border:1.5px solid {{ lead.tBd }}">{{ lead.type }}</span></sc-if><span style="font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:{{ lead.catColor }}">{{ lead.catName }}</span></div>
+<h1 style="margin:0;font:600 clamp(30px,4vw,48px)/1.08 'Source Serif 4',serif;letter-spacing:-0.015em;color:var(--head);text-wrap:balance" style-hover="text-decoration:underline;text-decoration-thickness:2px">{{ lead.title }}</h1>
+<p style="margin:0;font:400 19px/1.45 'Source Serif 4',serif;color:var(--ink);max-width:60ch">{{ lead.dek }}</p>
+<span style="font:400 13px/1 'Source Sans 3',sans-serif;color:var(--muted)"><b style="color:var(--ink)">{{ lead.author }}</b> · {{ lead.ago }} · {{ lead.read }} min read</span>
+</a>
+<div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<sc-for list="{{ supporting }}" as="s" hint-placeholder-count="3">
+<a href="#article" onClick="{{ s.open }}" style="display:flex;flex-direction:column;gap:8px;padding-bottom:20px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit">
+<div style="aspect-ratio:16/9;background:linear-gradient(160deg,var(--ph1),var(--ph2))"></div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><sc-if value="{{ s.hasType }}" hint-placeholder-val="{{ false }}"><span style="font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;padding:4px 6px;background:{{ s.tBg }};color:{{ s.tFg }};border:1.5px solid {{ s.tBd }}">{{ s.type }}</span></sc-if><span style="font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:{{ s.catColor }}">{{ s.catName }}</span></div>
+<h3 style="margin:0;font-family:{{ s.hFont }};font-style:{{ s.hStyle }};font-weight:600;font-size:20px;line-height:1.25;color:var(--head)" style-hover="text-decoration:underline">{{ s.title }}</h3>
+<span style="font:400 13px/1 'Source Sans 3',sans-serif;color:var(--muted)">{{ s.ago }}</span>
+</a>
+</sc-for>
+</div>
+<aside style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:0">
+<div style="display:flex;align-items:center;padding-bottom:12px"><span style="width:32px;height:3px;background:var(--gold)"></span><span style="flex:1;height:1px;background:var(--line)"></span></div>
+<h2 style="margin:0 0 6px;font:700 14px/1 'Source Sans 3',sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:var(--head)">Latest</h2>
+<sc-for list="{{ latest }}" as="s" hint-placeholder-count="7">
+<a href="#article" onClick="{{ s.open }}" style="display:grid;grid-template-columns:62px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit">
+<span style="font:600 12px/1.4 'Source Sans 3',sans-serif;color:var(--muted);font-variant-numeric:tabular-nums">{{ s.ago }}</span>
+<span style="font:600 15px/1.35 'Source Serif 4',serif;color:var(--head)" style-hover="text-decoration:underline">{{ s.title }}</span>
+</a>
+</sc-for>
+</aside>
+</section>
+
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<span style="font:600 10px/1 'Source Sans 3',sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)">Advertisement</span>
+<div style="width:min(100%,728px);height:90px;border:1px dashed var(--muted);display:flex;align-items:center;justify-content:center;font:400 13px/1 'Source Sans 3',sans-serif;color:var(--muted)">728 × 90 leaderboard · 320 × 100 on mobile</div>
+</div>
+
+<sc-for list="{{ homeSections }}" as="sec" hint-placeholder-count="3">
+<section style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center"><span style="width:32px;height:3px;background:var(--gold)"></span><span style="flex:1;height:1px;background:var(--line)"></span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+<h2 style="margin:0;font:700 15px/1 'Source Sans 3',sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:var(--head)">{{ sec.title }}</h2>
+<a href="#category" onClick="{{ sec.more }}" style="font:600 14px/1 'Source Sans 3',sans-serif;color:var(--link)">More {{ sec.short }} →</a>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:28px">
+<a href="#article" onClick="{{ sec.lead.open }}" style="flex:2 1 420px;min-width:0;display:flex;flex-wrap:wrap;gap:20px;text-decoration:none;color:inherit">
+<div style="flex:1 1 260px;aspect-ratio:3/2;background:linear-gradient(160deg,var(--ph1),var(--ph2))"></div>
+<div style="flex:1 1 220px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><sc-if value="{{ sec.lead.hasType }}" hint-placeholder-val="{{ false }}"><span style="font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;padding:4px 6px;background:{{ sec.lead.tBg }};color:{{ sec.lead.tFg }};border:1.5px solid {{ sec.lead.tBd }}">{{ sec.lead.type }}</span></sc-if><span style="font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:{{ sec.lead.catColor }}">{{ sec.lead.catName }}</span></div>
+<h3 style="margin:0;font:600 26px/1.18 'Source Serif 4',serif;color:var(--head);text-wrap:balance" style-hover="text-decoration:underline">{{ sec.lead.title }}</h3>
+<p style="margin:0;font:400 16px/1.5 'Source Serif 4',serif">{{ sec.lead.dek }}</p>
+<span style="font:400 13px/1 'Source Sans 3',sans-serif;color:var(--muted)">{{ sec.lead.author }} · {{ sec.lead.ago }}</span>
+</div>
+</a>
+<div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column">
+<sc-for list="{{ sec.items }}" as="s" hint-placeholder-count="3">
+<a href="#article" onClick="{{ s.open }}" style="display:flex;flex-direction:column;gap:8px;padding:14px;margin-bottom:8px;border:{{ s.cardBd }};background:{{ s.cardBg }};text-decoration:none;color:inherit">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><sc-if value="{{ s.hasType }}" hint-placeholder-val="{{ false }}"><span style="font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;padding:4px 6px;background:{{ s.tBg }};color:{{ s.tFg }};border:1.5px solid {{ s.tBd }}">{{ s.type }}</span></sc-if><span style="font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:{{ s.catColor }}">{{ s.catName }}</span></div>
+<h4 style="margin:0;font-family:{{ s.hFont }};font-style:{{ s.hStyle }};font-weight:600;font-size:18px;line-height:1.28;color:var(--head)" style-hover="text-decoration:underline">{{ s.title }}</h4>
+<span style="font:400 13px/1 'Source Sans 3',sans-serif;color:var(--muted)">{{ s.ago }}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+</sc-for>
+
+<section style="background:var(--paper);margin:0 calc(-1 * clamp(16px,4vw,40px));padding:36px clamp(16px,4vw,40px);display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+<h2 style="margin:0;font:700 15px/1 'Source Sans 3',sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:var(--head)">Opinion &amp; analysis</h2>
+<a href="#category" onClick="{{ goOpinion }}" style="font:600 14px/1 'Source Sans 3',sans-serif;color:var(--link)">More opinion →</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px">
+<sc-for list="{{ opinions }}" as="s" hint-placeholder-count="3">
+<a href="#article" onClick="{{ s.open }}" style="display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="width:52px;height:52px;border-radius:50%;background:linear-gradient(160deg,var(--ph1),var(--ph2));box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--head);flex:none"></span>
+<span style="display:flex;flex-direction:column;gap:3px"><b style="font:600 15px/1.2 'Source Sans 3',sans-serif;color:var(--head)">{{ s.author }}</b><span style="font:400 13px/1 'Source Sans 3',sans-serif;color:var(--muted)">Opinion · {{ s.ago }}</span></span>
+</div>
+<h3 style="margin:0;font:400 italic 24px/1.22 'Source Serif 4',serif;color:var(--head)" style-hover="text-decoration:underline">{{ s.title }}</h3>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="display:flex;flex-wrap:wrap;gap:40px">
+<div style="flex:2 1 460px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center"><span style="width:32px;height:3px;background:var(--gold)"></span><span style="flex:1;height:1px;background:var(--line)"></span></div>
+<h2 style="margin:0;font:700 15px/1 'Source Sans 3',sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:var(--head)">Entertainment &amp; sports</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px">
+<sc-for list="{{ entSports }}" as="s" hint-placeholder-count="4">
+<a href="#article" onClick="{{ s.open }}" style="display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit">
+<div style="aspect-ratio:4/3;background:linear-gradient(160deg,var(--ph1),var(--ph2))"></div>
+<span style="font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:{{ s.catColor }}">{{ s.catName }}</span>
+<h3 style="margin:0;font:600 18px/1.28 'Source Serif 4',serif;color:var(--head)" style-hover="text-decoration:underline">{{ s.title }}</h3>
+</a>
+</sc-for>
+</div>
+</div>
+<aside style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center"><span style="width:32px;height:3px;background:var(--gold)"></span><span style="flex:1;height:1px;background:var(--line)"></span></div>
+<h2 style="margin:0;font:700 15px/1 'Source Sans 3',sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:var(--head)">Trending</h2>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column">
+<sc-for list="{{ trending }}" as="s" hint-placeholder-count="5">
+<li style="display:grid;grid-template-columns:36px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)">
+<span style="font:600 28px/1 'Source Serif 4',serif;color:var(--gold);font-variant-numeric:tabular-nums">{{ s.rank }}</span>
+<a href="#article" onClick="{{ s.open }}" style="font:600 16px/1.32 'Source Serif 4',serif;color:var(--head);text-decoration:none" style-hover="text-decoration:underline">{{ s.title }}</a>
+</li>
+</sc-for>
+</ol>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:8px">
+<span style="font:600 10px/1 'Source Sans 3',sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)">Advertisement</span>
+<div style="width:100%;max-width:300px;aspect-ratio:6/5;border:1px dashed var(--muted);display:flex;align-items:center;justify-content:center;font:400 13px/1 'Source Sans 3',sans-serif;color:var(--muted)">300 × 250 MPU</div>
+</div>
+</aside>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isArticle }}" hint-placeholder-val="{{ false }}">
+<article data-screen-label="Article" style="max-width:1240px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 0;display:flex;flex-direction:column;gap:28px">
+<div style="max-width:780px;display:flex;flex-direction:column;gap:16px">
+<nav aria-label="Breadcrumb" style="font:400 13px/1 'Source Sans 3',sans-serif;color:var(--muted);display:flex;gap:6px"><a href="#home" onClick="{{ goHome }}" style="color:var(--muted)">Home</a><span>/</span><a href="#category" onClick="{{ story.goCat }}" style="color:var(--muted)">{{ story.catName }}</a></nav>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><sc-if value="{{ story.hasType }}" hint-placeholder-val="{{ false }}"><span style="font:700 12px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;padding:5px 7px;background:{{ story.tBg }};color:{{ story.tFg }};border:1.5px solid {{ story.tBd }}">{{ story.type }}</span></sc-if><span style="font:700 12px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:{{ story.catColor }}">{{ story.catName }}</span></div>
+<h1 style="margin:0;font-family:{{ story.hFont }};font-style:{{ story.hStyle }};font-weight:600;font-size:clamp(30px,4.4vw,46px);line-height:1.1;letter-spacing:-0.012em;color:var(--head);text-wrap:balance">{{ story.title }}</h1>
+<p style="margin:0;font:400 clamp(18px,2vw,22px)/1.45 'Source Serif 4',serif;color:var(--ink)">{{ story.dek }}</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<a href="#author" onClick="{{ story.goAuthor }}" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit">
+<span style="width:40px;height:40px;border-radius:50%;background:linear-gradient(160deg,var(--ph1),var(--ph2));box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--head);flex:none"></span>
+<span style="display:flex;flex-direction:column;gap:4px"><b style="font:600 15px/1 'Source Sans 3',sans-serif;color:var(--head)">{{ story.author }}</b><span style="font:400 13px/1.3 'Source Sans 3',sans-serif;color:var(--muted);font-variant-numeric:tabular-nums">Published 23 Oct 2026, 08:10 WAT · Updated {{ story.ago }}</span></span>
+</a>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<sc-for list="{{ shares }}" as="sh" hint-placeholder-count="5">
+<button onClick="{{ sh.go }}" style="background:transparent;border:1px solid var(--line);color:var(--ink);font:600 13px/1 'Source Sans 3',sans-serif;padding:0 12px;height:36px;cursor:pointer" style-hover="border-color:var(--head);color:var(--head)">{{ sh.label }}</button>
+</sc-for>
+</div>
+</div>
+</div>
+<figure style="margin:0;display:flex;flex-direction:column;gap:8px">
+<div style="aspect-ratio:16/9;max-height:620px;background:linear-gradient(160deg,var(--ph1),var(--ph2));display:flex;align-items:flex-end;padding:12px"><span style="font:600 11px/1 'Source Sans 3',sans-serif;letter-spacing:0.1em;text-transform:uppercase;color:var(--phText)">Hero photo placeholder · 16:9</span></div>
+<figcaption style="max-width:780px;display:flex;flex-direction:column;gap:4px"><span style="font:400 14px/1.45 'Source Sans 3',sans-serif">Caption placeholder: who is shown, what they are doing, where and when.</span><span style="font:600 11px/1 'Source Sans 3',sans-serif;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)">Photo: Photographer Name / Agency</span></figcaption>
+</figure>
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+<div style="flex:1 1 560px;max-width:700px;min-width:0;display:flex;flex-direction:column;gap:22px;font:400 19px/1.68 'Source Serif 4',serif;color:var(--ink)">
+<sc-if value="{{ story.isDeveloping }}" hint-placeholder-val="{{ false }}">
+<div style="border-top:3px solid #9A5B00;background:var(--paper);padding:14px 16px;font:400 15px/1.5 'Source Sans 3',sans-serif"><b style="color:var(--head)">This story is developing.</b> It will be updated as facts are confirmed. Last updated {{ story.ago }}.</div>
+</sc-if>
+<p style="margin:0">This is placeholder body copy for the prototype. In a published story, the first paragraph states the news plainly: what happened, where and when, attributed to a named source.</p>
+<p style="margin:0">The second paragraph explains why it matters to readers in Nigeria and beyond, adding the context needed to understand the development and its likely consequences.</p>
+<p style="margin:0">Later paragraphs bring in evidence — documents, data and on-the-record interviews — and give anyone affected or criticised a fair opportunity to respond before publication.</p>
+<blockquote style="margin:12px 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px">
+<span style="width:32px;height:3px;background:var(--gold)"></span>
+<span style="font:400 italic clamp(24px,3vw,30px)/1.3 'Source Serif 4',serif;color:var(--head)">“A pull quote lifts one attributed line from the reporting and sets it at display size.”</span>
+<span style="font:600 13px/1 'Source Sans 3',sans-serif;color:var(--muted)">— Speaker Name, Title (placeholder)</span>
+</blockquote>
+<p style="margin:0">Where figures appear, they are sourced and dated. Where facts are still being established, the story says so, and the timestamp above records each substantive update.</p>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<span style="font:600 10px/1 'Source Sans 3',sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)">Advertisement · story continues below</span>
+<div style="width:100%;max-width:300px;aspect-ratio:6/5;border:1px dashed var(--muted);display:flex;align-items:center;justify-content:center;font:400 13px/1 'Source Sans 3',sans-serif;color:var(--muted)">300 × 250 in-article</div>
+</div>
+<p style="margin:0">The closing paragraphs look ahead: the next decision, hearing or announcement readers should watch for, and where to follow the story as it develops.</p>
+<div style="border-top:3px solid var(--link);background:var(--paper);padding:14px 16px;display:flex;flex-direction:column;gap:4px;font:400 15px/1.5 'Source Sans 3',sans-serif">
+<b style="font:700 12px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:var(--head)">Correction · [Date]</b>
+<span>Example notice: an earlier version of this story misstated a detail. It has been corrected. See our <a href="#corrections">corrections policy</a>.</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;font:600 13px/1 'Source Sans 3',sans-serif">
+<sc-for list="{{ tags }}" as="t" hint-placeholder-count="4"><span style="border:1px solid var(--line);padding:8px 10px;color:var(--ink)">{{ t }}</span></sc-for>
+</div>
+</div>
+<aside style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center"><span style="width:32px;height:3px;background:var(--gold)"></span><span style="flex:1;height:1px;background:var(--line)"></span></div>
+<h2 style="margin:0;font:700 14px/1 'Source Sans 3',sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:var(--head)">Related</h2>
+<sc-for list="{{ related }}" as="s" hint-placeholder-count="4">
+<a href="#article" onClick="{{ s.open }}" style="display:grid;grid-template-columns:96px 1fr;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit">
+<div style="aspect-ratio:4/3;background:linear-gradient(160deg,var(--ph1),var(--ph2))"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font:700 10px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:{{ s.catColor }}">{{ s.catName }}</span><span style="font:600 15px/1.3 'Source Serif 4',serif;color:var(--head)" style-hover="text-decoration:underline">{{ s.title }}</span></div>
+</a>
+</sc-for>
+</aside>
+</div>
+</article>
+</sc-if>
+
+<sc-if value="{{ isLive }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Live coverage" style="max-width:1240px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 0;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+<div style="flex:1 1 560px;max-width:760px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:10px"><span style="display:inline-flex;align-items:center;gap:6px;border:1.5px solid #C62828;color:#C62828;font:700 12px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;padding:5px 8px"><span style="width:7px;height:7px;border-radius:50%;background:#C62828"></span>LIVE</span><span style="font:400 13px/1 'Source Sans 3',sans-serif;color:var(--muted)">Updated 3 min ago · 6 updates</span></div>
+<h1 style="margin:0;font:600 clamp(30px,4.4vw,46px)/1.1 'Source Serif 4',serif;letter-spacing:-0.012em;color:var(--head)">Live: updates as the national budget is presented</h1>
+<div style="background:var(--paper);padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+<b style="font:700 12px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:var(--head)">Key points so far</b>
+<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font:400 16px/1.5 'Source Serif 4',serif"><li>Key point placeholder summarising the most important confirmed development.</li><li>Second key point placeholder.</li><li>Third key point placeholder with attribution.</li></ul>
+</div>
+<sc-for list="{{ liveEntries }}" as="e" hint-placeholder-count="5">
+<div style="display:grid;grid-template-columns:72px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)">
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font:700 14px/1 'Source Sans 3',sans-serif;color:var(--head);font-variant-numeric:tabular-nums">{{ e.t }}</span><span style="font:400 12px/1 'Source Sans 3',sans-serif;color:var(--muted)">WAT</span></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-if value="{{ e.pinned }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;font:700 10px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;padding:4px 6px;border:1px solid var(--muted);color:var(--muted)">PINNED</span></sc-if>
+<h3 style="margin:0;font:600 20px/1.25 'Source Serif 4',serif;color:var(--head)">{{ e.h }}</h3>
+<p style="margin:0;font:400 17px/1.6 'Source Serif 4',serif">{{ e.p }}</p>
+<span style="font:400 13px/1 'Source Sans 3',sans-serif;color:var(--muted)">Politics Desk</span>
+</div>
+</div>
+</sc-for>
+</div>
+<aside style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<div style="aspect-ratio:16/9;background:var(--bar);display:flex;align-items:center;justify-content:center;position:relative">
+<span style="width:56px;height:56px;border-radius:50%;border:2px solid #FFFFFF;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="#FFFFFF"><path d="M8 5v14l11-7z"></path></svg></span>
+<span style="position:absolute;left:10px;bottom:10px;font:600 11px/1 'Source Sans 3',sans-serif;letter-spacing:0.08em;text-transform:uppercase;color:#C9D1DD">Video embed placeholder · 16:9</span>
+</div>
+<span style="font:400 14px/1.45 'Source Sans 3',sans-serif;color:var(--muted)">Video caption placeholder · 2:14</span>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCategory }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Category" style="max-width:1240px;margin:0 auto;padding:36px clamp(16px,4vw,40px) 0;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--line)">
+<span style="width:48px;height:4px;background:{{ catPage.color }}"></span>
+<h1 style="margin:0;font:600 clamp(36px,5vw,56px)/1 'Source Serif 4',serif;letter-spacing:-0.015em;color:var(--head)">{{ catPage.name }}</h1>
+<p style="margin:0;font:400 17px/1.5 'Source Sans 3',sans-serif;color:var(--muted);max-width:60ch">{{ catPage.desc }}</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:6px">
+<sc-for list="{{ catPage.subs }}" as="sub" hint-placeholder-count="4"><span style="border:1px solid var(--line);padding:8px 12px;font:600 13px/1 'Source Sans 3',sans-serif;color:var(--ink)">{{ sub }}</span></sc-for>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:32px 28px">
+<sc-for list="{{ catPage.stories }}" as="s" hint-placeholder-count="6">
+<a href="#article" onClick="{{ s.open }}" style="display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit">
+<div style="aspect-ratio:3/2;background:linear-gradient(160deg,var(--ph1),var(--ph2))"></div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><sc-if value="{{ s.hasType }}" hint-placeholder-val="{{ false }}"><span style="font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;padding:4px 6px;background:{{ s.tBg }};color:{{ s.tFg }};border:1.5px solid {{ s.tBd }}">{{ s.type }}</span></sc-if><span style="font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:{{ s.catColor }}">{{ s.catName }}</span></div>
+<h3 style="margin:0;font-family:{{ s.hFont }};font-style:{{ s.hStyle }};font-weight:600;font-size:21px;line-height:1.25;color:var(--head)" style-hover="text-decoration:underline">{{ s.title }}</h3>
+<p style="margin:0;font:400 15px/1.5 'Source Serif 4',serif">{{ s.dek }}</p>
+<span style="font:400 13px/1 'Source Sans 3',sans-serif;color:var(--muted)">{{ s.author }} · {{ s.ago }}</span>
+</a>
+</sc-for>
+</div>
+<nav aria-label="Pagination" style="display:flex;gap:6px;justify-content:center;padding:12px 0">
+<sc-for list="{{ pages }}" as="p" hint-placeholder-count="5">
+<button onClick="{{ p.go }}" aria-current="{{ p.current }}" style="min-width:44px;height:44px;padding:0 12px;background:{{ p.bg }};color:{{ p.fg }};border:1px solid var(--line);font:600 14px/1 'Source Sans 3',sans-serif;cursor:pointer" style-hover="border-color:var(--head)">{{ p.label }}</button>
+</sc-for>
+</nav>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSearch }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Search" style="max-width:860px;margin:0 auto;padding:36px clamp(16px,4vw,40px) 0;display:flex;flex-direction:column;gap:24px">
+<h1 style="margin:0;font:600 clamp(30px,4vw,40px)/1.1 'Source Serif 4',serif;color:var(--head)">Search</h1>
+<div style="display:flex;border:2px solid var(--head);background:var(--input)">
+<input value="{{ q }}" onChange="{{ setQ }}" placeholder="Search stories, topics, people…" aria-label="Search" style="flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:400 18px/1 'Source Sans 3',sans-serif;padding:14px 16px;outline:none">
+<button onClick="{{ clearQ }}" style="background:var(--head);color:var(--bg);border:0;font:600 15px/1 'Source Sans 3',sans-serif;padding:0 20px;cursor:pointer">Clear</button>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+<button onClick="{{ f.go }}" style="height:36px;padding:0 14px;border:1px solid {{ f.bd }};background:{{ f.bg }};color:{{ f.fg }};font:600 13px/1 'Source Sans 3',sans-serif;cursor:pointer">{{ f.label }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ noQuery }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<span style="font:700 12px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)">Popular searches</span>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-for list="{{ popular }}" as="p" hint-placeholder-count="5"><button onClick="{{ p.go }}" style="height:36px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px/1 'Source Sans 3',sans-serif;cursor:pointer" style-hover="border-color:var(--head)">{{ p.label }}</button></sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ hasResults }}" hint-placeholder-val="{{ false }}">
+<span style="font:400 14px/1 'Source Sans 3',sans-serif;color:var(--muted)">{{ resultCount }}</span>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{ results }}" as="s" hint-placeholder-count="4">
+<a href="#article" onClick="{{ s.open }}" style="display:grid;grid-template-columns:1fr 120px;gap:16px;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit">
+<div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><sc-if value="{{ s.hasType }}" hint-placeholder-val="{{ false }}"><span style="font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;padding:4px 6px;background:{{ s.tBg }};color:{{ s.tFg }};border:1.5px solid {{ s.tBd }}">{{ s.type }}</span></sc-if><span style="font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:{{ s.catColor }}">{{ s.catName }}</span></div>
+<h3 style="margin:0;font-family:{{ s.hFont }};font-style:{{ s.hStyle }};font-weight:600;font-size:20px;line-height:1.25;color:var(--head)" style-hover="text-decoration:underline">{{ s.title }}</h3>
+<span style="font:400 13px/1 'Source Sans 3',sans-serif;color:var(--muted)">{{ s.author }} · {{ s.ago }}</span>
+</div>
+<div style="aspect-ratio:4/3;background:linear-gradient(160deg,var(--ph1),var(--ph2))"></div>
+</a>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ emptyResults }}" hint-placeholder-val="{{ false }}">
+<div style="padding:40px 0;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line)">
+<h2 style="margin:0;font:600 24px/1.2 'Source Serif 4',serif;color:var(--head)">No stories match “{{ q }}”</h2>
+<p style="margin:0;font:400 16px/1.5 'Source Sans 3',sans-serif;color:var(--muted)">Check the spelling, try a broader term, or remove the filter.</p>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAuthor }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Author profile" style="max-width:1000px;margin:0 auto;padding:40px clamp(16px,4vw,40px) 0;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;padding-bottom:28px;border-bottom:1px solid var(--line)">
+<span style="width:120px;height:120px;border-radius:50%;background:linear-gradient(160deg,var(--ph1),var(--ph2));box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--head);flex:none"></span>
+<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:8px">
+<h1 style="margin:0;font:600 clamp(30px,4vw,40px)/1.1 'Source Serif 4',serif;color:var(--head)">{{ authorName }}</h1>
+<span style="font:600 15px/1 'Source Sans 3',sans-serif;color:var(--muted)">Role and beat placeholder · Location</span>
+<p style="margin:0;font:400 17px/1.55 'Source Serif 4',serif;max-width:60ch">Biography placeholder: two or three sentences on what this journalist covers and how to contact the desk securely. Real credentials are added only when supplied by the newsroom.</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{ authorStories }}" as="s" hint-placeholder-count="4">
+<a href="#article" onClick="{{ s.open }}" style="display:flex;flex-direction:column;gap:6px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit">
+<span style="font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:{{ s.catColor }}">{{ s.catName }}</span>
+<h3 style="margin:0;font:600 21px/1.25 'Source Serif 4',serif;color:var(--head)" style-hover="text-decoration:underline">{{ s.title }}</h3>
+<span style="font:400 13px/1 'Source Sans 3',sans-serif;color:var(--muted)">{{ s.ago }}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isNotFound }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="404" style="max-width:720px;margin:0 auto;padding:96px clamp(16px,4vw,40px) 40px;display:flex;flex-direction:column;gap:18px">
+<dc-import name="Logo" variant="symbol" tone="{{ logoTone }}" size="56" hint-size="56px,56px"></dc-import>
+<span style="font:700 12px/1 'Source Sans 3',sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)">Error 404</span>
+<h1 style="margin:0;font:600 clamp(32px,4.4vw,44px)/1.1 'Source Serif 4',serif;color:var(--head)">We couldn’t find that page.</h1>
+<p style="margin:0;font:400 18px/1.55 'Source Serif 4',serif">The link may be broken, or the story may have moved. Try searching, or return to the front page.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button onClick="{{ goHome }}" style="height:44px;padding:0 20px;background:var(--head);color:var(--bg);border:0;font:600 15px/1 'Source Sans 3',sans-serif;cursor:pointer">Go to homepage</button>
+<button onClick="{{ goSearch }}" style="height:44px;padding:0 20px;background:transparent;color:var(--head);border:1.5px solid var(--head);font:600 15px/1 'Source Sans 3',sans-serif;cursor:pointer">Search</button>
+</div>
+</div>
+</sc-if>
+
+<section id="newsletter" style="max-width:1240px;margin:64px auto 0;padding:0 clamp(16px,4vw,40px)">
+<div style="background:var(--bar);color:#FFFFFF;padding:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 340px;display:flex;flex-direction:column;gap:10px">
+<span style="display:flex;align-items:center;gap:10px;font:700 12px/1 'Source Sans 3',sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#D7B56D"><span style="width:32px;height:3px;background:#D7B56D"></span>The Morning Monitor</span>
+<h2 style="margin:0;font:600 clamp(24px,3vw,32px)/1.15 'Source Serif 4',serif">The day’s important stories, clearly explained. Every weekday, 7am WAT.</h2>
+</div>
+<div style="flex:1 1 340px;display:flex;flex-direction:column;gap:10px">
+<sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
+<label style="font:600 13px/1 'Source Sans 3',sans-serif;color:#C9D1DD" for="nl-email">Email address</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<input id="nl-email" type="email" value="{{ email }}" onChange="{{ setEmail }}" placeholder="you@example.com" style="flex:1 1 200px;min-width:0;height:48px;padding:0 14px;border:1px solid #3C4A6B;background:#0A1324;color:#FFFFFF;font:400 16px/1 'Source Sans 3',sans-serif">
+<button onClick="{{ subscribe }}" style="height:48px;padding:0 22px;background:#FFFFFF;color:#101D36;border:0;font:600 15px/1 'Source Sans 3',sans-serif;cursor:pointer" style-hover="background:#D7B56D">Sign up</button>
+</div>
+<sc-if value="{{ emailError }}" hint-placeholder-val="{{ false }}"><span style="font:600 13px/1.3 'Source Sans 3',sans-serif;color:#FF8A80">Enter a valid email address.</span></sc-if>
+<span style="font:400 12px/1.4 'Source Sans 3',sans-serif;color:#A2ACBB">Free. Unsubscribe any time. We never share your address.</span>
+</sc-if>
+<sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}">
+<div style="border-top:3px solid #D7B56D;padding-top:12px;display:flex;flex-direction:column;gap:6px"><b style="font:600 18px/1.3 'Source Serif 4',serif">You’re signed up.</b><span style="font:400 14px/1.4 'Source Sans 3',sans-serif;color:#C9D1DD">Check your inbox to confirm {{ email }}.</span></div>
+</sc-if>
+</div>
+</div>
+</section>
+</main>
+
+<footer style="background:var(--bar);color:#C9D1DD;margin-top:64px">
+<div style="max-width:1240px;margin:0 auto;padding:48px clamp(16px,4vw,40px) 28px;display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid #2A3A5C">
+<dc-import name="Logo" variant="horizontal" tone="reverse" size="20" hint-size="270px,30px"></dc-import>
+<span style="font:400 italic 17px/1.3 'Source Serif 4',serif;color:#FFFFFF">The world, clearly reported.</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:28px">
+<sc-for list="{{ footerCols }}" as="col" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;gap:10px">
+<b style="font:700 12px/1 'Source Sans 3',sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#D7B56D">{{ col.title }}</b>
+<sc-for list="{{ col.links }}" as="l" hint-placeholder-count="5"><a href="#" style="font:400 15px/1.3 'Source Sans 3',sans-serif;color:#E7EBF1;text-decoration:none" style-hover="text-decoration:underline;color:#FFFFFF">{{ l }}</a></sc-for>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:20px;border-top:1px solid #2A3A5C;font:400 13px/1.4 'Source Sans 3',sans-serif;color:#A2ACBB">
+<span>© 2026 The Daily Monitor · thedailymonitor.com.ng</span>
+<span>Privacy · Cookies · Terms · [Registered address placeholder]</span>
+</div>
+</div>
+</footer>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:50;display:flex">
+<div role="dialog" aria-label="Sections" style="width:min(380px,88vw);height:100%;overflow-y:auto;background:var(--bg);border-right:1px solid var(--line);display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)">
+<dc-import name="Logo" variant="horizontal" tone="{{ logoTone }}" size="14" hint-size="190px,22px"></dc-import>
+<button onClick="{{ closeMenu }}" aria-label="Close menu" style="width:44px;height:44px;background:transparent;border:0;color:var(--head);font:400 26px/1 'Source Sans 3',sans-serif;cursor:pointer">×</button>
+</div>
+<nav style="display:flex;flex-direction:column;padding:8px 20px">
+<sc-for list="{{ navItems }}" as="n" hint-placeholder-count="10">
+<a href="#{{ n.key }}" onClick="{{ n.go }}" style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font:600 17px/1 'Source Serif 4',serif;color:var(--head);text-decoration:none"><span style="width:16px;height:3px;background:{{ n.mark }}"></span>{{ n.label }}</a>
+</sc-for>
+</nav>
+<div style="display:flex;flex-direction:column;gap:2px;padding:16px 20px">
+<span style="font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);padding-bottom:8px">More</span>
+<sc-for list="{{ secondary }}" as="n" hint-placeholder-count="6">
+<a href="#" onClick="{{ n.go }}" style="padding:10px 0;font:600 15px/1 'Source Sans 3',sans-serif;color:var(--ink);text-decoration:none" style-hover="text-decoration:underline">{{ n.label }}</a>
+</sc-for>
+</div>
+</div>
+<div onClick="{{ closeMenu }}" style="flex:1;background:rgba(6,13,28,0.55)"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showConsent }}" hint-placeholder-val="{{ false }}">
+<div role="region" aria-label="Cookie consent" style="position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:2px solid var(--head);box-shadow:0 -8px 24px rgba(6,13,28,0.12)">
+<div style="max-width:1240px;margin:0 auto;padding:16px clamp(16px,4vw,40px);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<p style="margin:0;flex:1 1 420px;font:400 14px/1.5 'Source Sans 3',sans-serif">We use essential cookies to run this site and, with your permission, cookies to measure readership and show relevant advertising. <a href="#cookies">Cookie policy</a></p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button onClick="{{ acceptConsent }}" style="height:44px;padding:0 18px;background:transparent;color:var(--head);border:1.5px solid var(--head);font:600 14px/1 'Source Sans 3',sans-serif;cursor:pointer">Essential only</button>
+<button onClick="{{ acceptConsent }}" style="height:44px;padding:0 18px;background:var(--head);color:var(--bg);border:1.5px solid var(--head);font:600 14px/1 'Source Sans 3',sans-serif;cursor:pointer">Accept all</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Site&quot;},&quot;showBreaking&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Site&quot;},&quot;showConsent&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Site&quot;}}">
+const CATS = {
+  nigeria: { name: 'Nigeria', c: '#1E6B4A', d: '#7FD1AA', desc: 'State and national affairs, communities and public services across the 36 states and the FCT.', subs: ['States', 'Security', 'Infrastructure', 'Environment'] },
+  politics: { name: 'Politics', c: '#3C4A6B', d: '#A9B8DA', desc: 'Government, legislature, courts and elections — reported without fear or favour.', subs: ['Elections', 'National Assembly', 'Courts', 'Policy'] },
+  world: { name: 'World', c: '#1F5C8C', d: '#86BCEB', desc: 'International affairs and diplomacy, and what they mean for Nigeria.', subs: ['Diplomacy', 'Conflict', 'Climate', 'Trade'] },
+  africa: { name: 'Africa', c: '#8A3B2A', d: '#EBA592', desc: 'News and analysis from across the continent.', subs: ['West Africa', 'East Africa', 'Southern Africa', 'AU'] },
+  business: { name: 'Business', c: '#0F5E5E', d: '#72CACA', desc: 'Markets, money, enterprise and the economy as people experience it.', subs: ['Economy', 'Markets', 'Energy', 'Enterprise'] },
+  technology: { name: 'Technology', c: '#4A3F9E', d: '#B3ABF2', desc: 'The technology sector, digital policy and how innovation reaches everyday life.', subs: ['Start-ups', 'Telecoms', 'Policy', 'Gadgets'] },
+  entertainment: { name: 'Entertainment', c: '#8E2F5E', d: '#E897BF', desc: 'Film, music, books and culture.', subs: ['Music', 'Film', 'Books', 'Culture'] },
+  sports: { name: 'Sports', c: '#7A5A00', d: '#DDB955', desc: 'Football and every other sport Nigerians follow.', subs: ['Football', 'Athletics', 'Basketball', 'Results'] },
+  opinion: { name: 'Opinion', c: '#4D5562', d: '#BAC2CE', desc: 'Argued views from columnists and guest writers. Views are the writers’ own.', subs: ['Columnists', 'Editorials', 'Letters', 'Guest essays'] },
+  health: { name: 'Health', c: '#101D36', d: '#C9D1DD', desc: 'Public health and medicine.', subs: [] },
+  science: { name: 'Science', c: '#101D36', d: '#C9D1DD', desc: 'Research and discovery.', subs: [] },
+  education: { name: 'Education', c: '#101D36', d: '#C9D1DD', desc: 'Schools, universities and learning.', subs: [] }
+};
+const RAW = [
+  ['nigeria', 'exclusive', 'Inside the plan to rebuild rural clinics — and who will pay for it', 'Documents seen by The Daily Monitor outline a multi-year programme. Placeholder standfirst explains what is new and why it matters.', 'Health Correspondent', 35, 9],
+  ['politics', 'breaking', 'Lawmakers set a date for the vote on the electoral reform bill', 'Placeholder standfirst: the timetable, what the bill changes, and what happens next.', 'Politics Desk', 8, 3],
+  ['world', 'analysis', 'Why a shift in global shipping routes matters for West African ports', 'Placeholder standfirst explaining the stakes for importers and exporters.', 'World Correspondent', 95, 7],
+  ['business', 'developing', 'Naira trading steadies after a week of volatility, dealers say', 'Placeholder standfirst with the latest movement and attributed comment.', 'Business Desk', 22, 4],
+  ['africa', '', 'Regional bloc leaders open summit on cross-border trade rules', 'Placeholder standfirst on the agenda and the main points of disagreement.', 'Africa Correspondent', 140, 5],
+  ['technology', 'explainer', 'What proposed data-protection rules mean for your phone', 'Placeholder standfirst: who is affected and what changes for users.', 'Technology Reporter', 180, 6],
+  ['sports', '', 'National team names a provisional squad for qualifying matches', 'Placeholder standfirst on the selections and notable omissions.', 'Sports Desk', 60, 3],
+  ['entertainment', '', 'City film festival unveils a programme led by debut features', 'Placeholder standfirst on the line-up and where to watch.', 'Culture Reporter', 240, 4],
+  ['opinion', 'opinion', 'Our cities need fewer flyovers and more footpaths', '', 'Columnist Name', 300, 5],
+  ['opinion', 'opinion', 'The quiet case for fixing local government first', '', 'Guest Writer', 420, 6],
+  ['opinion', 'opinion', 'What students are telling us about the cost of staying in school', '', 'Contributing Writer', 520, 5],
+  ['nigeria', '', 'Flood-preparedness drills begin in riverine communities', 'Placeholder standfirst on where drills are taking place and why now.', 'Staff Reporter', 75, 4],
+  ['politics', '', 'Governors’ forum to review revenue-sharing proposals', 'Placeholder standfirst on what is being proposed and the likely objections.', 'Politics Desk', 110, 5],
+  ['politics', 'explainer', 'How a bill becomes law: the stages ahead for electoral reform', 'Placeholder standfirst walking through each legislative step.', 'Politics Desk', 200, 6],
+  ['world', '', 'Ceasefire talks resume as mediators propose a monitoring mission', 'Placeholder standfirst on who is at the table and what is on offer.', 'World Desk', 50, 4],
+  ['world', '', 'Climate-finance pledges under scrutiny ahead of annual conference', 'Placeholder standfirst on what was promised and what has been delivered.', 'Climate Reporter', 260, 6],
+  ['africa', '', 'Rail link between two neighbouring capitals enters testing phase', 'Placeholder standfirst on timelines and expected passenger numbers.', 'Africa Correspondent', 320, 4],
+  ['business', '', 'Small manufacturers say power costs are reshaping production schedules', 'Placeholder standfirst with on-the-record comment from factory owners.', 'Business Desk', 150, 5],
+  ['business', 'sponsored', 'How one logistics firm is approaching last-mile delivery', 'Paid content placeholder. Produced for an advertiser, not by the newsroom.', '[Advertiser]', 600, 3],
+  ['technology', '', 'Founders weigh the cost of moving to cloud-first infrastructure', 'Placeholder standfirst on costs, trade-offs and local data centres.', 'Technology Reporter', 280, 5],
+  ['technology', '', 'Universities expand coding programmes amid demand for local talent', 'Placeholder standfirst on enrolment and employer partnerships.', 'Education Reporter', 380, 4],
+  ['sports', '', 'League leaders complete a comeback to stay top of the table', 'Placeholder match report standfirst.', 'Sports Desk', 130, 3],
+  ['entertainment', '', 'Producers on building music studios outside the major cities', 'Placeholder standfirst on a shift in where music gets made.', 'Culture Reporter', 460, 6],
+  ['health', '', 'Clinics report rising demand for malaria testing as rains continue', 'Placeholder standfirst on what health workers are seeing.', 'Health Correspondent', 90, 4],
+  ['science', '', 'Researchers map soil health across savannah farmland', 'Placeholder standfirst on the study and its implications for farmers.', 'Science Reporter', 700, 5],
+  ['education', '', 'Exam body publishes revised timetable for national examinations', 'Placeholder standfirst on the changes candidates need to know.', 'Education Reporter', 45, 3]
+];
+const TYPES = {
+  breaking: ['BREAKING', '#C62828', '#FFFFFF', '#C62828'],
+  developing: ['DEVELOPING', 'transparent', '#B86F00', '#B86F00'],
+  exclusive: ['EXCLUSIVE', '#101D36', '#D7B56D', '#101D36'],
+  analysis: ['ANALYSIS', 'transparent', 'var(--head)', 'var(--head)'],
+  explainer: ['EXPLAINER', 'var(--line)', 'var(--head)', 'var(--line)'],
+  opinion: ['OPINION', '#4D5562', '#FFFFFF', '#4D5562'],
+  sponsored: ['SPONSORED', 'transparent', 'var(--muted)', 'var(--muted)']
+};
+const ago = m => m < 60 ? m + ' min ago' : Math.round(m / 60) + ' hr ago';
+
+class Component extends DCLogic {
+  state = { page: 'home', storyId: 0, cat: 'nigeria', dark: null, menu: false, breaking: true, bIdx: 0, consent: null, q: '', filter: 'All', pageNum: 1, email: '', subscribed: false, emailError: false, author: 'Politics Desk', copied: false, w: typeof window !== 'undefined' ? window.innerWidth : 1200 };
+  componentDidMount() {
+    this.onKey = e => { if (e.key === 'Escape' && this.state.menu) this.setState({ menu: false }); };
+    this.onResize = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('keydown', this.onKey);
+    window.addEventListener('resize', this.onResize);
+    this.timer = setInterval(() => this.setState(s => ({ bIdx: (s.bIdx + 1) % 2 })), 7000);
+    this.applyTheme();
+    this.onResize();
+    if (window.ResizeObserver) { this.ro = new ResizeObserver(() => this.onResize()); this.ro.observe(document.documentElement); }
+  }
+  componentDidUpdate() { this.applyTheme(); }
+  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); window.removeEventListener('resize', this.onResize); clearInterval(this.timer); this.ro && this.ro.disconnect(); }
+  isDark() { return this.state.dark ?? (this.props.theme === 'dark'); }
+  applyTheme() { document.documentElement.dataset.tdmTheme = this.isDark() ? 'dark' : 'light'; }
+  go(patch) { this.setState({ menu: false, ...patch }); window.scrollTo(0, 0); }
+  story(i) {
+    const [cat, type, title, dek, author, mins, read] = RAW[i];
+    const C = CATS[cat], dark = this.isDark(), T = TYPES[type];
+    const sponsored = type === 'sponsored', opinion = type === 'opinion';
+    return {
+      id: i, title, dek, author, read, ago: ago(mins), cat,
+      catName: sponsored ? 'Paid for by [Advertiser]' : (opinion ? '' : C.name),
+      catColor: sponsored ? 'var(--muted)' : (dark ? C.d : C.c),
+      hasType: !!T, type: T ? T[0] : '', tBg: T ? T[1] : '', tFg: T ? T[2] : '', tBd: T ? T[3] : '',
+      hFont: sponsored ? "'Source Sans 3',sans-serif" : "'Source Serif 4',serif",
+      hStyle: opinion ? 'italic' : 'normal',
+      cardBg: sponsored ? 'var(--sponsor)' : 'transparent',
+      cardBd: sponsored ? '1.5px dashed var(--muted)' : '1px solid transparent',
+      isDeveloping: type === 'developing' || type === 'breaking',
+      open: e => { e && e.preventDefault && e.preventDefault(); this.go({ page: 'article', storyId: i }); },
+      goCat: e => { e && e.preventDefault && e.preventDefault(); this.go({ page: 'category', cat, pageNum: 1 }); },
+      goAuthor: e => { e && e.preventDefault && e.preventDefault(); this.go({ page: 'author', author }); }
+    };
+  }
+  renderVals() {
+    const s = this.state, dark = this.isDark();
+    const all = RAW.map((_, i) => this.story(i));
+    const byCat = c => all.filter(x => x.cat === c);
+    const pick = ids => ids.map(i => all[i]);
+    const pd = e => e && e.preventDefault && e.preventDefault();
+    const navKeys = ['home', 'nigeria', 'politics', 'world', 'africa', 'business', 'technology', 'entertainment', 'sports', 'opinion'];
+    const activeKey = s.page === 'home' ? 'home' : (s.page === 'category' ? s.cat : (s.page === 'article' ? all[s.storyId].cat : ''));
+    const navItems = navKeys.map(k => ({
+      key: k, label: k === 'home' ? 'Home' : CATS[k].name,
+      bd: k === activeKey ? 'var(--head)' : 'transparent',
+      mark: k === 'home' ? 'var(--gold)' : (dark ? CATS[k].d : CATS[k].c),
+      go: e => { pd(e); this.go(k === 'home' ? { page: 'home' } : { page: 'category', cat: k, pageNum: 1 }); }
+    }));
+    const secondary = [
+      ['Health', { page: 'category', cat: 'health' }], ['Science', { page: 'category', cat: 'science' }], ['Education', { page: 'category', cat: 'education' }],
+      ['Live coverage', { page: 'live' }], ['Search', { page: 'search' }], ['Author profile (example)', { page: 'author', author: 'Politics Desk' }], ['Error page (example)', { page: 'notfound' }]
+    ].map(([label, p]) => ({ label, go: e => { pd(e); this.go(p); } }));
+
+    const cp = CATS[s.cat];
+    let catStories = byCat(s.cat);
+    if (s.cat === 'opinion') catStories = all.filter(x => x.cat === 'opinion');
+    const q = s.q.trim().toLowerCase();
+    const fmap = { All: () => true, News: x => !['opinion', 'sponsored'].includes(RAW[x.id][1]), Analysis: x => ['analysis', 'explainer'].includes(RAW[x.id][1]), Opinion: x => RAW[x.id][1] === 'opinion' };
+    const results = q ? all.filter(x => (x.title + ' ' + x.dek + ' ' + CATS[x.cat].name).toLowerCase().includes(q)).filter(fmap[s.filter]) : [];
+    const breakingList = [all[1], all[3]];
+    const breaking = breakingList[s.bIdx % 2];
+    const W = window.innerWidth || s.w; s.w = W;
+    const wide = W >= 640;
+
+    return {
+      wide, logoSize: s.w < 420 ? 13 : (s.w < 640 ? 16 : 26), logoTone: dark ? 'reverse' : 'navy',
+      navJustify: s.w >= 1000 ? 'center' : 'flex-start',
+      themeLabel: dark ? 'Light mode' : 'Dark mode',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }), menuOpen: s.menu,
+      goHome: e => { pd(e); this.go({ page: 'home' }); },
+      goSearch: e => { pd(e); this.go({ page: 'search' }); },
+      goOpinion: e => { pd(e); this.go({ page: 'category', cat: 'opinion' }); },
+      goNewsletter: e => { pd(e); const el = document.getElementById('newsletter'); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 20); },
+      navItems, secondary,
+      showBreaking: s.breaking && (this.props.showBreaking ?? true), breaking,
+      closeBreaking: () => this.setState({ breaking: false }),
+      isHome: s.page === 'home', isArticle: s.page === 'article', isCategory: s.page === 'category', isSearch: s.page === 'search', isLive: s.page === 'live', isAuthor: s.page === 'author', isNotFound: s.page === 'notfound',
+      lead: all[0], supporting: pick([2, 5]),
+      latest: [...all].filter(x => RAW[x.id][1] !== 'sponsored' && RAW[x.id][1] !== 'opinion').sort((a, b) => RAW[a.id][5] - RAW[b.id][5]).slice(0, 7),
+      homeSections: [
+        { title: 'Nigeria & politics', short: 'Nigeria', lead: all[11], items: pick([12, 13, 25]), more: e => { pd(e); this.go({ page: 'category', cat: 'nigeria' }); } },
+        { title: 'World & Africa', short: 'World', lead: all[14], items: pick([4, 15, 16]), more: e => { pd(e); this.go({ page: 'category', cat: 'world' }); } },
+        { title: 'Business & economy', short: 'business', lead: all[17], items: pick([3, 18, 19]), more: e => { pd(e); this.go({ page: 'category', cat: 'business' }); } },
+        { title: 'Technology & science', short: 'technology', lead: all[19], items: pick([20, 24, 23]), more: e => { pd(e); this.go({ page: 'category', cat: 'technology' }); } }
+      ],
+      opinions: pick([8, 9, 10]),
+      entSports: pick([7, 22, 6, 21]),
+      trending: pick([1, 0, 3, 13, 23]).map((x, i) => ({ ...x, rank: i + 1 })),
+      story: all[s.storyId],
+      related: all.filter(x => x.cat === all[s.storyId].cat && x.id !== s.storyId).concat(pick([2, 5, 14])).filter(x => x.id !== s.storyId).slice(0, 4),
+      tags: [CATS[all[s.storyId].cat].name, 'Topic tag', 'Place tag', 'Person tag'],
+      shares: [
+        { label: s.copied ? 'Copied ✓' : 'Copy link', go: () => { try { navigator.clipboard.writeText('https://thedailymonitor.com.ng/'); } catch (e) {} this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 1800); } },
+        { label: 'WhatsApp', go: () => {} }, { label: 'X', go: () => {} }, { label: 'Facebook', go: () => {} }, { label: 'LinkedIn', go: () => {} }
+      ],
+      liveEntries: [
+        { t: '11:42', pinned: true, h: 'Pinned summary placeholder: what has been announced so far', p: 'Placeholder entry text. Pinned posts summarise confirmed facts for readers arriving late.' },
+        { t: '11:38', pinned: false, h: 'Entry headline placeholder', p: 'Placeholder entry text with an attributed statement and the context needed to understand it.' },
+        { t: '11:20', pinned: false, h: 'Reaction placeholder from a named organisation', p: 'Placeholder entry text. Reactions are attributed and balanced across viewpoints.' },
+        { t: '10:55', pinned: false, h: 'Background: how this year’s process works', p: 'Placeholder entry linking to the explainer for readers who need the basics.' },
+        { t: '10:30', pinned: false, h: 'Coverage begins', p: 'Placeholder entry. Our reporters are following proceedings and will post updates here.' }
+      ],
+      catPage: { name: cp.name, color: dark ? cp.d : cp.c, desc: cp.desc, subs: cp.subs, stories: catStories.length ? catStories : pick([0, 1, 2]) },
+      pages: ['1', '2', '3', 'Next →'].map((l, i) => {
+        const n = i === 3 ? Math.min(s.pageNum + 1, 3) : i + 1, cur = i < 3 && s.pageNum === n;
+        return { label: l, current: cur ? 'page' : 'false', bg: cur ? 'var(--head)' : 'transparent', fg: cur ? 'var(--bg)' : 'var(--ink)', go: () => this.setState({ pageNum: n }) };
+      }),
+      q: s.q, setQ: e => this.setState({ q: e.target.value }), clearQ: () => this.setState({ q: '' }),
+      filters: ['All', 'News', 'Analysis', 'Opinion'].map(f => ({ label: f, bd: f === s.filter ? 'var(--head)' : 'var(--line)', bg: f === s.filter ? 'var(--head)' : 'transparent', fg: f === s.filter ? 'var(--bg)' : 'var(--ink)', go: () => this.setState({ filter: f }) })),
+      popular: ['Budget', 'Electoral', 'Naira', 'Flood', 'Rail'].map(p => ({ label: p, go: () => this.setState({ q: p }) })),
+      noQuery: !q, hasResults: !!q && results.length > 0, emptyResults: !!q && results.length === 0,
+      results, resultCount: results.length + (results.length === 1 ? ' result' : ' results') + ' for “' + s.q.trim() + '”',
+      authorName: s.author, authorStories: all.filter(x => x.author === s.author).concat(pick([12, 13])).filter((x, i, a) => a.indexOf(x) === i).slice(0, 5),
+      email: s.email, setEmail: e => this.setState({ email: e.target.value, emailError: false }),
+      subscribe: () => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email) ? this.setState({ subscribed: true }) : this.setState({ emailError: true }),
+      notSubscribed: !s.subscribed, subscribed: s.subscribed, emailError: s.emailError,
+      showConsent: (s.consent === null ? (this.props.showConsent ?? true) : false),
+      acceptConsent: () => this.setState({ consent: true }),
+      footerCols: [
+        { title: 'Sections', links: ['Nigeria', 'Politics', 'World', 'Africa', 'Business', 'Technology'] },
+        { title: 'More', links: ['Entertainment', 'Sports', 'Opinion', 'Health', 'Science', 'Education'] },
+        { title: 'The Daily Monitor', links: ['About us', 'Editorial standards', 'Corrections policy', 'Contact the newsroom', 'Careers'] },
+        { title: 'Advertise', links: ['Advertise with us', 'Sponsored content policy', 'Media kit'] },
+        { title: 'Follow', links: ['Facebook', 'Instagram', 'X', 'TikTok', 'YouTube', 'LinkedIn', 'WhatsApp Channel'] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

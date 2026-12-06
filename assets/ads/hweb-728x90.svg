@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" height="90" viewBox="0 0 728 90" role="img" aria-label="H-Web Technologies Limited">
+  <rect width="728" height="90" fill="#0A1324"/>
+  <rect x="0" y="0" width="728" height="3" fill="#D7B56D"/>
+  <circle cx="650" cy="10" r="95" fill="#101D36"/>
+  <circle cx="700" cy="95" r="70" fill="#122444"/>
+  <text x="24" y="30" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="9" font-weight="700" letter-spacing="2.6" fill="#D7B56D">H-WEB TECHNOLOGIES LIMITED</text>
+  <text x="24" y="57" font-family="Source Serif 4, Georgia, serif" font-size="23" font-weight="700" fill="#FFFFFF">Your business deserves a better website.</text>
+  <text x="24" y="76" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="11" fill="#C9D1DD">Web development · Software · Mobile apps · Branding</text>
+  <rect x="558" y="30" width="146" height="32" fill="#D7B56D"/>
+  <text x="631" y="50" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#101D36" text-anchor="middle">VISIT SITE</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="90" viewBox="0 0 970 90" role="img" aria-label="The Daily Monitor — The Morning Brief">
+  <rect width="970" height="90" fill="#101D36"/>
+  <rect x="0" y="0" width="6" height="90" fill="#D7B56D"/>
+  <text x="34" y="34" font-family='Source Sans 3, Segoe UI, sans-serif' font-size="11" font-weight="700" letter-spacing="3" fill="#D7B56D">THE DAILY MONITOR</text>
+  <text x="34" y="62" font-family='Source Serif 4, Georgia, serif' font-size="26" font-weight="700" fill="#FFFFFF">The Morning Brief — verified news, no noise.</text>
+  <text x="34" y="81" font-family='Source Sans 3, Segoe UI, sans-serif' font-size="13" fill="#C9D1DD">Top stories from Nigeria and the world, in your inbox by 7am.</text>
+  <rect x="790" y="27" width="150" height="38" fill="#D7B56D"/>
+  <text x="865" y="51" font-family='Source Sans 3, Segoe UI, sans-serif' font-size="12" font-weight="700" letter-spacing="1.4" fill="#101D36" text-anchor="middle">SUBSCRIBE FREE</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="250" viewBox="0 0 300 250" role="img" aria-label="The Daily Monitor — Newsroom Briefing">
+  <rect width="300" height="250" fill="#F5F6F8"/>
+  <rect x="0" y="0" width="300" height="6" fill="#D7B56D"/>
+  <text x="22" y="42" font-family='Source Sans 3, Segoe UI, sans-serif' font-size="10" font-weight="700" letter-spacing="2.4" fill="#A8822F">NEWSROOM BRIEFING</text>
+  <text x="22" y="82" font-family='Source Serif 4, Georgia, serif' font-size="24" font-weight="700" fill="#101D36">Understand the</text>
+  <text x="22" y="110" font-family='Source Serif 4, Georgia, serif' font-size="24" font-weight="700" fill="#101D36">story behind</text>
+  <text x="22" y="138" font-family='Source Serif 4, Georgia, serif' font-size="24" font-weight="700" fill="#101D36">the headline.</text>
+  <text x="22" y="166" font-family='Source Sans 3, Segoe UI, sans-serif' font-size="12" fill="#687180">Investigations, explainers and</text>
+  <text x="22" y="184" font-family='Source Sans 3, Segoe UI, sans-serif' font-size="12" fill="#687180">the news that matters.</text>
+  <rect x="22" y="200" width="256" height="34" fill="#101D36"/>
+  <text x="150" y="222" font-family='Source Sans 3, Segoe UI, sans-serif' font-size="11" font-weight="700" letter-spacing="1.6" fill="#FFFFFF" text-anchor="middle">JOIN FREE</text>
+</svg>
