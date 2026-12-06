@@ -57,40 +57,40 @@ $svgs['morning-brief-300x250.svg'] = <<<SVG
   <text x="22" y="166" $sans font-size="12" fill="$muted">Investigations, explainers and</text>
   <text x="22" y="184" $sans font-size="12" fill="$muted">the news that matters.</text>
   <rect x="22" y="200" width="256" height="34" fill="$navy"/>
-  <text x="150" y="222" $sans font-size="11" font-weight="700" letter-spacing="1.6" fill="#FFFFFF" text-anchor="middle">JOIN FREE</text>
+  <text x="150" y="222" $sans font-size="11" font-weight="700" letter-spacing="1.6" fill="#FFFFFF" text-anchor="middle">SUBSCRIBE</text>
 </svg>
 SVG;
 
-$svgs['hweb-billboard-970x250.svg'] = <<<SVG
-<svg xmlns="http://www.w3.org/2000/svg" width="970" height="250" viewBox="0 0 970 250" role="img" aria-label="H-Web Technologies Limited">
+$svgs['sponsor-billboard-970x250.svg'] = <<<SVG
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="250" viewBox="0 0 970 250" role="img" aria-label="The BroadSheet">
   <rect width="970" height="250" fill="$navyDeep"/>
   <circle cx="880" cy="40" r="150" fill="$navy"/>
   <circle cx="930" cy="220" r="110" fill="#122444"/>
   <rect x="0" y="0" width="970" height="5" fill="$gold"/>
-  <text x="46" y="58" $sans font-size="11" font-weight="700" letter-spacing="3.2" fill="$gold">H-WEB TECHNOLOGIES LIMITED</text>
-  <text x="46" y="108" $serif font-size="38" font-weight="700" fill="#FFFFFF">Websites, software and apps</text>
+  <text x="46" y="58" $sans font-size="11" font-weight="700" letter-spacing="3.2" fill="$gold">THE BROADSHEET</text>
+  <text x="46" y="108" $serif font-size="38" font-weight="700" fill="#FFFFFF">Reach our readers with</text>
   <text x="46" y="152" $serif font-size="38" font-weight="700" fill="#FFFFFF">built to <tspan fill="$gold">convert</tspan>.</text>
-  <text x="46" y="186" $sans font-size="14" fill="$mist">Web development · Software · Mobile apps · Branding</text>
-  <text x="46" y="212" $sans font-size="12" fill="#8FA0BC">Nigerian digital agency · 6+ years · 50+ projects · RC 8805827</text>
+  <text x="46" y="186" $sans font-size="14" fill="$mist">In-article · In-feed · Billboard · Half-page</text>
+  <text x="46" y="212" $sans font-size="12" fill="#8FA0BC">A national newsroom · 6+ years · 50+ projects ·</text>
   <rect x="700" y="150" width="224" height="48" fill="$gold"/>
-  <text x="812" y="180" $sans font-size="12" font-weight="700" letter-spacing="1.6" fill="$navy" text-anchor="middle">START A PROJECT</text>
+  <text x="812" y="180" $sans font-size="12" font-weight="700" letter-spacing="1.6" fill="$navy" text-anchor="middle">ADVERTISE</text>
   <text x="812" y="222" $sans font-size="12" font-weight="600" fill="$mist" text-anchor="middle">example.com</text>
 </svg>
 SVG;
 
-$svgs['hweb-336x250.svg'] = <<<SVG
-<svg xmlns="http://www.w3.org/2000/svg" width="336" height="250" viewBox="0 0 336 250" role="img" aria-label="H-Web Technologies">
+$svgs['sponsor-336x250.svg'] = <<<SVG
+<svg xmlns="http://www.w3.org/2000/svg" width="336" height="250" viewBox="0 0 336 250" role="img" aria-label="The BroadSheet">
   <rect width="336" height="250" fill="#FFFFFF"/>
   <rect x="0" y="0" width="336" height="5" fill="$gold"/>
   <rect x="0.5" y="0.5" width="335" height="249" fill="none" stroke="$divider"/>
-  <text x="22" y="40" $sans font-size="10" font-weight="700" letter-spacing="2.4" fill="$goldDeep">H-WEB TECHNOLOGIES</text>
-  <text x="22" y="78" $serif font-size="23" font-weight="700" fill="$navy">Your business</text>
-  <text x="22" y="106" $serif font-size="23" font-weight="700" fill="$navy">deserves a</text>
-  <text x="22" y="134" $serif font-size="23" font-weight="700" fill="$navy">better website.</text>
-  <text x="22" y="162" $sans font-size="12" fill="$muted">Web development, software,</text>
-  <text x="22" y="180" $sans font-size="12" fill="$muted">mobile apps and branding.</text>
+  <text x="22" y="40" $sans font-size="10" font-weight="700" letter-spacing="2.4" fill="$goldDeep">THE BROADSHEET</text>
+  <text x="22" y="78" $serif font-size="23" font-weight="700" fill="$navy">Reach our</text>
+  <text x="22" y="106" $serif font-size="23" font-weight="700" fill="$navy">readers with</text>
+  <text x="22" y="134" $serif font-size="23" font-weight="700" fill="$navy">a sponsored ad.</text>
+  <text x="22" y="162" $sans font-size="12" fill="$muted">Placements across the</text>
+  <text x="22" y="180" $sans font-size="12" fill="$muted">newsroom and newsletter.</text>
   <rect x="22" y="198" width="292" height="34" fill="$navy"/>
-  <text x="168" y="220" $sans font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#FFFFFF" text-anchor="middle">VISIT HWEBTECHNOLOGIES.COM</text>
+  <text x="168" y="220" $sans font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#FFFFFF" text-anchor="middle">BROADSHEET.EXAMPLE/ADVERTISE</text>
 </svg>
 SVG;
 

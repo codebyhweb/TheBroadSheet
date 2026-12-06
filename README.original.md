@@ -13,7 +13,7 @@ NexaPHP is a next-generation, high-speed PHP framework designed for modern, scal
 To start a new NexaPHP project instantly, run:
 
 ```bash
-composer create-project hwebtech/nexa my-new-app
+composer create-project broadsheet/newsroom my-new-app
 ```
 
 ---
@@ -41,7 +41,7 @@ If you prefer to clone the repository manually for contribution or research:
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/hwebtech/nexaphp.git
+   git clone https://github.com/broadsheet/newsroomphp.git
    cd nexaphp
    ```
 
@@ -97,4 +97,4 @@ Maximize your productivity with a professional suite of terminal tools:
 
 ---
 **NexaPHP — Build faster. Scale smarter.**
-*© 2026 H-Web Technologiees Limited. All Rights Reserved.*
+*© 2026 The BroadSheet. All Rights Reserved.*

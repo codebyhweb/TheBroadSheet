@@ -49,14 +49,14 @@ function ad_creatives(): array
 {
     return [
         'img-house-newsroom' => ['type' => 'image', 'name' => 'House — The Morning Brief', 'slot' => 'leaderboard'],
-        'img-partner-hweb' => ['type' => 'image', 'name' => 'H-Web — Billboard', 'slot' => 'billboard'],
+        'img-partner-hweb' => ['type' => 'image', 'name' => 'Sponsor - Billboard', 'slot' => 'billboard'],
         'img-house-network' => ['type' => 'image', 'name' => 'House — Newsroom Briefing MPU', 'slot' => 'mpu'],
-        'img-partner-hweb-square' => ['type' => 'image', 'name' => 'H-Web — In-Article Banner', 'slot' => 'in-article'],
+        'img-partner-hweb-square' => ['type' => 'image', 'name' => 'Sponsor - In-Article Banner', 'slot' => 'in-article'],
         'img-house-halfpage' => ['type' => 'image', 'name' => 'House — Advertise Half Page', 'slot' => 'half-page'],
         'code-house-newsroom' => ['type' => 'code', 'name' => 'House — Newsletter In-Feed', 'slot' => 'leaderboard'],
-        'code-partner-hweb' => ['type' => 'code', 'name' => 'H-Web — Sponsored In-Feed', 'slot' => 'billboard'],
+        'code-partner-hweb' => ['type' => 'code', 'name' => 'Sponsor - Sponsored In-Feed', 'slot' => 'billboard'],
         'code-house-network' => ['type' => 'code', 'name' => 'House — Media Kit Card', 'slot' => 'mpu'],
-        'code-partner-hweb-square' => ['type' => 'code', 'name' => 'H-Web — In-Article Banner', 'slot' => 'in-article'],
+        'code-partner-hweb-square' => ['type' => 'code', 'name' => 'Sponsor - In-Article Banner', 'slot' => 'in-article'],
         'code-house-halfpage' => ['type' => 'code', 'name' => 'House — Services Half Page', 'slot' => 'half-page'],
     ];
 }
